@@ -1,81 +1,52 @@
 The software stack is designed to provide a robust, scalable, and efficient wildlife monitoring solution, leveraging modern frameworks, machine learning libraries, and containerized deployment on Raspberry Pi devices.
 
-1. Operating Systems
-Raspberry Pi OS (64-bit)
+1. Operating Systems:
 
-Lightweight Debian-based OS optimized for Raspberry Pi hardware.
+* Sensor Node (Raspberry Pi 5)
+  Raspberry Pi OS Bullseye (64-bit): Debian-based OS optimized for Raspberry Pi hardware, providing stable support for camera modules and peripheral 
+  drivers.
 
-Used for sensor nodes and Kubernetes cluster nodes.
+* Kubernetes Cluster Nodes (Master & Workers - Raspberry Pi 3):
+  Ubuntu 22.04 LTS (64-bit): Long Term Support version offering robustness, security updates, and wide community support for Kubernetes and containerized 
+  environments.
 
-Ubuntu Server (Optional)
+2. Edge Computing & Object Detection (Sensor Node):
 
-Alternative OS for Raspberry Pi cluster nodes if preferred for Kubernetes.
+* RoboFlow: For training and running lightweight object detection models optimized for edge inference on Raspberry Pi OS.
+* YOLO (You Only Look Once): Real-time object detection framework (YOLOv8), adapted for Raspberry Pi OS and optimized for Coral USB 
+  Accelerator.
+* Google Coral USB Accelerator: Provides Edge TPU acceleration for TensorFlow Lite models to boost inference speed on the sensor node.
+* OpenCV: For handling camera input, image pre-processing, and post-processing on the sensor node.
 
-2. Edge Computing & Object Detection
-TensorFlow / TensorFlow Lite
+3. Backend & Cluster (Ubuntu 22.04 LTS Nodes):
 
-For training and running lightweight object detection models optimized for edge devices.
+* K3s (Lightweight Kubernetes Distribution): Runs on Ubuntu 22.04 to orchestrate backend, frontend, storage, and messaging services across the Raspberry 
+  Pi 3 cluster.
+* Docker / containerd: Container runtime for deploying microservices in the Kubernetes cluster.
+* Java (Spring Boot [Maven]): REST API development framework for backend services that manage sensor data ingestion, node management, and event logging.
+* Database (PostgreSQL): To store the timestamps and unique id, path for detected images.
+*  Object Storage: Minio deployed as distributed storage compatible with S3 API for storing images, logs, and metadata.
 
-YOLO (You Only Look Once)
+4. Frontend (Ubuntu 22.04 LTS Nodes):
 
-Real-time object detection framework for detecting animals in images/videos.
+* React.js: Frontend framework for creating the web dashboard presenting event logs, images, timestamps, and an interactive map.
+* Docker containers: The frontend is containerized and deployed on the Kubernetes cluster.
 
-Versions: YOLOv4 or YOLOv5 adapted for Raspberry Pi and Coral USB Accelerator.
+5. Notifications:
 
-Google Coral USB Accelerator
+Telegram Bot API: Used to send real-time notifications about detected wildlife events to users.
 
-Supports TensorFlow Lite models optimized for Edge TPU to accelerate inference.
+6. Development & DevOps Tools:
 
-OpenCV
+* Git & GitHub: Source control and collaboration.
+* kubectl: Command-line Kubernetes tool for cluster management on Ubuntu nodes.
+* Visual Studio Code: Recommended IDE with plugins for Python, Docker, Kubernetes.
 
-Image processing library for camera input handling and pre/post-processing.
 
-3. Backend
-Python (Flask or FastAPI)
+Below are the basic installation and setup instructions tailored for:
 
-REST API development for sensor node data ingestion and management.
+1. Sensor Node (Raspberry Pi 5 running Raspberry Pi OS Bullseye)
+2. Kubernetes Cluster Nodes (Raspberry Pi 3 running Ubuntu 22.04 LTS)
 
-MQTT Broker (Eclipse Mosquitto)
+Each section includes essential tools and services like Docker, K3s, Python frameworks, object detection dependencies, and messaging protocols.
 
-Lightweight publish-subscribe messaging protocol for communication between nodes and backend.
-
-MinIO / Ceph
-
-Distributed object storage service compatible with S3 API to store images, logs, and data.
-
-Docker
-
-Containerization of backend services for easy deployment on Kubernetes.
-
-K3s
-
-Lightweight Kubernetes distribution for orchestration on Raspberry Pi cluster.
-
-4. Frontend
-React.js or Vue.js
-
-Modern JavaScript frameworks for building a responsive web UI.
-
-Features include event logs, image galleries, and interactive maps.
-
-Leaflet.js / Mapbox
-
-For rendering maps showing detected wildlife events geographically.
-
-Docker
-
-Containerization for frontend deployment on Kubernetes.
-
-5. Notifications & Integration
-Telegram Bot API
-
-For sending real-time notifications to users when animals are detected.
-
-6. Development Tools
-Git & GitHub
-
-Version control and collaborative code management.
-
-Visual Studio Code
-
-Recommended IDE with extensions for Python, Docker, and Kubernetes.
