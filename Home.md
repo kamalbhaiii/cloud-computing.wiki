@@ -1,5 +1,6 @@
 Wildlife Monitoring Edge Computing Project
-Overview
+
+Overview  <br/> 
 This semester project develops an edge computing solution for wildlife monitoring, designed to automatically detect and identify specific animal species (e.g., cats, dogs, birds) using images and videos. The system leverages Raspberry Pi single-board computers, camera modules, and machine learning models (e.g., YOLO, TensorFlow) deployed on a high-availability Kubernetes cluster. Key features include a scalable backend, a modern frontend for event visualization, and a Telegram bot for real-time notifications.
 Project Goals
 
