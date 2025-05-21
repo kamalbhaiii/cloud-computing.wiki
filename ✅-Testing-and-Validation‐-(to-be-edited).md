@@ -32,7 +32,7 @@
 |-----------|-----------|--------|-------|
 | Image transfer from sensor node to master node | Validate reliable file send | ☐ | Use REST |
 | Metadata transfer | Confirm metadata JSON format + delivery | ☐ |  |
-| Internal service communication (API endpoints) | Test backend REST APIs or MQTT topics | ☐ | Use Postman|
+| Internal service communication (API endpoints) | Test backend REST APIs topics | ☐ | Use Postman|
 
 ## 🗃️ 5. Storage & Database Testing
 
