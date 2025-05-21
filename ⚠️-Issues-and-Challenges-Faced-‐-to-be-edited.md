@@ -7,7 +7,7 @@
 2. Software Issues
 * OS crashes or instability
 * Camera module driver problems
-* Compatibility with YOLO/TensorFlow
+* Compatibility with YOLO
 
 3. ML Model Issues:
 * Poor initial accuracy
