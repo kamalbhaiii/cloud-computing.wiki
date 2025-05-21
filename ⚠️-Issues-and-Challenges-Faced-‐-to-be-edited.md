@@ -4,7 +4,7 @@
 * Power supply limits
 * Camera alignment or connection issues
 
-2. Software Issues
+2. Software Issues:
 * OS crashes or instability
 * Camera module driver problems
 * Compatibility with YOLO
