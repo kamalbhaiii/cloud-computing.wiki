@@ -1,5 +1,3 @@
-# ✅ Wildlife Monitoring System – Testing Bucket (Markdown Table Format)
-
 ## 📦 1. Hardware Testing
 
 | Test Case | Objective | Status | Notes |
